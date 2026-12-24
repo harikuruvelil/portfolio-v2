@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a2bd2">
+  <title>Radial-flux BLDC motor | Harigovind Kuruvelil</title>
+  <meta name="description" content="A three-phase radial-flux outrunner that our team designed, wound, and built to run from a 15 V / 5 A supply.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Radial-flux BLDC motor | Harigovind Kuruvelil">
+  <meta property="og:description" content="A three-phase radial-flux outrunner that our team designed, wound, and built to run from a 15 V / 5 A supply.">
+  <meta property="og:url" content="https://harikuruvelil.github.io/portfolio-v2/projects/bldc-motor.html">
+  <meta property="og:image" content="https://harikuruvelil.github.io/portfolio-v2/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..700&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="../index.html">Hari Kuruvelil</a>
+      <a href="../index.html#work">Work</a>
+      <a class="opt" href="../index.html#about">About</a>
+      <a class="opt" href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+      <a href="../files/Harigovind_Kuruvelil_CV.pdf">Résumé</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <header class="p-head">
+      <div class="wrap">
+        <a class="back" href="../index.html#work">All work</a>
+        <h1>Radial-flux BLDC motor</h1>
+        <div class="p-top">
+          <p class="p-lead">A three-phase radial-flux outrunner that our team designed, wound, and built to run from a 15&nbsp;V / 5&nbsp;A supply.</p>
+          <dl class="facts">
+            <div><dt>When</dt><dd>2024</dd></div>
+            <div><dt>Team</dt><dd>Course team project</dd></div>
+            <div><dt>My part</dt><dd>Winding layout, material selection, winding and assembly, troubleshooting</dd></div>
+            <div><dt>Tools</dt><dd>N52 magnets, 0.42 mm copper wire, 3D-printed rotor and stator</dd></div>
+          </dl>
+        </div>
+      </div>
+    </header>
+    <div class="wrap">
+      <div class="p-hero tall"><figure><video controls playsinline preload="none" width="480" height="640" poster="../assets/bldc-motor-demo-poster.jpg" aria-label="Bench test of the motor on its wooden test board"><source src="../assets/bldc-motor-demo.mp4" type="video/mp4"></video><figcaption>Bench test of the finished motor, at the bottom right of the frame.</figcaption></figure><div><div class="fill"><img src="../assets/img/rotor.webp" width="1200" height="1600" alt="Hand holding the 3D-printed rotor with magnets around its inside edge"></div><figcaption>The rotor, with the magnets around the inside.</figcaption></div></div>
+      <div class="p-body">
+        <nav class="toc" aria-label="On this page"><a href="#design">Design</a><a href="#testing">Testing</a></nav>
+        <article class="prose">
+          <h2 id="design">Design</h2>
+          <p>We used a 9-slot, 12-pole layout with N52 magnets on the rotor and 0.42&nbsp;mm copper wire on the stator. I worked on the winding layout, conductor and material selection, and magnet sizing, then wound and assembled the three-phase stator.</p>
+          <div class="pair"><figure><img src="../assets/img/motor-parts.webp" width="1200" height="1600" alt="Bag of parts: copper winding wire, printed rotor and stator pieces, and magnets" loading="lazy" style="aspect-ratio:1;object-fit:cover;object-position:50% 40%"><figcaption>Wire, printed parts, and magnets before assembly.</figcaption></figure><figure><img src="../assets/img/motor.webp" width="466" height="501" alt="The assembled motor on its test board" loading="lazy" style="aspect-ratio:1;object-fit:cover"><figcaption>The assembled motor.</figcaption></figure></div>
+          <h2 id="testing">Testing</h2>
+          <p>The first tests showed uneven rotation and a continuity problem. Continuity checks traced the electrical fault to enamel left on the winding ends, and cleaning the ends fixed the connection. We also had to work through a rotor-alignment problem. After that, the prototype ran at high RPM during testing.</p>
+          <p>The report gives 3,000–4,000&nbsp;RPM as a design estimate. We didn’t measure the speed with an instrument.</p>
+        </article>
+      </div>
+    </div>
+    <nav class="next" aria-label="Next project">
+      <a class="wrap" href="power-flow.html"><span><span class="small">Next project</span><strong>Power flow and voltage stability</strong></span><div class="shot chart-shot"><svg aria-hidden=true viewBox="0 0 470 272" preserveAspectRatio="xMidYMid meet"  aria-label="Line chart: bus 2 voltage falls from 1.026 per unit at 100 megawatts to 0.962 per unit at 700 megawatts, dropping faster above 400." fill="#fff" font-size="14"><line x1="46" x2="446" y1="45.0" y2="45.0" stroke="#fff" stroke-opacity="0.22"/><text x="38" y="50.0" text-anchor="end">1.02</text><line x1="46" x2="446" y1="95.0" y2="95.0" stroke="#fff" stroke-opacity="0.5"/><text x="38" y="100.0" text-anchor="end">1.00</text><line x1="46" x2="446" y1="145.0" y2="145.0" stroke="#fff" stroke-opacity="0.22"/><text x="38" y="150.0" text-anchor="end">0.98</text><line x1="46" x2="446" y1="195.0" y2="195.0" stroke="#fff" stroke-opacity="0.22"/><text x="38" y="200.0" text-anchor="end">0.96</text><text x="46.0" y="246" text-anchor="middle">100</text><text x="112.7" y="246" text-anchor="middle">200</text><text x="179.3" y="246" text-anchor="middle">300</text><text x="246.0" y="246" text-anchor="middle">400</text><text x="312.7" y="246" text-anchor="middle">500</text><text x="379.3" y="246" text-anchor="middle">600</text><text x="446.0" y="246" text-anchor="middle">700</text><text x="446" y="268" text-anchor="end">Generator output, MW</text><polyline points="46.0,30.0 112.7,32.5 179.3,45.0 246.0,65.0 312.7,92.5 379.3,135.0 446.0,190.0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="46.0" cy="30.0" r="4.500" stroke="#1a2bd2" stroke-width="2"/><circle cx="112.7" cy="32.5" r="4.500" stroke="#1a2bd2" stroke-width="2"/><circle cx="179.3" cy="45.0" r="4.500" stroke="#1a2bd2" stroke-width="2"/><circle cx="246.0" cy="65.0" r="4.500" stroke="#1a2bd2" stroke-width="2"/><circle cx="312.7" cy="92.5" r="4.500" stroke="#1a2bd2" stroke-width="2"/><circle cx="379.3" cy="135.0" r="4.500" stroke="#1a2bd2" stroke-width="2"/><circle cx="446.0" cy="190.0" r="4.500" stroke="#1a2bd2" stroke-width="2"/><text x="48.0" y="19.0" font-weight="600" text-anchor="start">1.026</text><text x="434.0" y="206.0" font-weight="600" text-anchor="end">0.962</text></svg></div></a>
+    </nav>
+  </main>
+  <div class="p-foot"><div class="wrap"><footer class="foot"><span>© 2026 Harigovind Kuruvelil</span><a href="mailto:harigovind_31@yahoo.com">Email</a><a href="https://www.linkedin.com/in/harigovind-kuruvelil-943b292b0">LinkedIn</a><a href="https://github.com/harikuruvelil">GitHub</a><a href="../files/Harigovind_Kuruvelil_CV.pdf">Résumé</a></footer></div></div>
+</body>
+</html>

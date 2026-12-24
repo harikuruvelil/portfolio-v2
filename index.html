@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a2bd2">
+  <title>Harigovind Kuruvelil, electrical engineering graduate</title>
+  <meta name="description" content="Electrical engineering graduate from Western University. Projects in power electronics, embedded systems, power systems, and real-time audio software.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Harigovind Kuruvelil, electrical engineering graduate">
+  <meta property="og:description" content="Electrical engineering graduate from Western University. Projects in power electronics, embedded systems, power systems, and real-time audio software.">
+  <meta property="og:url" content="https://harikuruvelil.github.io/portfolio-v2/">
+  <meta property="og:image" content="https://harikuruvelil.github.io/portfolio-v2/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+  <script src="wave.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="#top">Hari Kuruvelil</a>
+      <a href="#work">Work</a>
+      <a class="opt" href="#about">About</a>
+      <a class="opt" href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <a href="files/Harigovind_Kuruvelil_CV.pdf">Résumé</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" data-wave>
+      <canvas aria-hidden="true"></canvas>
+      <i class="wall" data-wall></i>
+      <i data-source></i>
+      <div class="wrap">
+        <div class="hero-copy" data-copy>
+          <h1>Harigovind Kuruvelil</h1>
+          <p>Electrical engineering graduate, Western University. I work across signal processing, power electronics, embedded systems, and software, and I’m available to start now.</p>
+          <div class="actions">
+            <a class="btn fill" href="files/Harigovind_Kuruvelil_CV.pdf">Read my résumé</a>
+            <a class="btn" href="mailto:harigovind_31@yahoo.com">Email me</a>
+          </div>
+        </div>
+        <div class="hero-note">Sound bending around a wall, solved live from the wave equation. Point or tap to move the source. <button type="button" data-pause>Pause</button></div>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <h2 class="h2" id="work-title">Selected work</h2>
+        <div class="work-grid">
+
+          <article class="card lead">
+            <div class="shot"><video data-loop muted loop playsinline preload="none" width="1280" height="528" poster="assets/loops/capstone-loop.jpg" aria-hidden="true"><source src="assets/loops/capstone-loop.mp4" type="video/mp4"></video></div>
+            <div class="cols">
+              <div>
+                <p class="small">Capstone, team of two, 2025–2026</p>
+                <h3><a href="projects/hybrid-vr-audio.html">Hybrid VR spatial audio engine</a></h3>
+              </div>
+              <div>
+                <p>Sound in VR that behaves properly around doors and walls. I trained and evaluated the model that refines early room reflections, wrote C++ runtime code in Unreal Engine 5 that reacts to scene geometry and listener position, and moved inference onto a worker thread so it couldn’t stall the audio callback.</p>
+                <dl class="figs">
+                  <div><dt>mean standalone inference, TensorRT FP16</dt><dd>0.413 ms</dd></div>
+                  <div><dt>C50 error on 1,000 held-out synthetic scenes</dt><dd>1.373 dB</dd></div>
+                  <div><dt>paired room responses used for training</dt><dd>9,000</dd></div>
+                </dl>
+              </div>
+            </div>
+          </article>
+
+          <article class="card span7">
+            <div class="shot"><img src="assets/img/scope.webp" width="1800" height="1350" alt="Oscilloscope showing the two gate-driver outputs as yellow and blue pulse trains"></div>
+            <p class="small">Power electronics, team, 2025</p>
+            <h3><a href="projects/spot-welder-power-supply.html">Spot welder power supply</a></h3>
+            <p>An Arduino-controlled supply that switches high- and low-side MOSFETs through an IR2011 gate driver. I traced the switching and bootstrap faults with a scope and multimeter and found a supply-routing error in the gate-driver circuit. We then adjusted dead time and gate resistance and corrected the PWM timing.</p>
+          </article>
+
+          <article class="card span5">
+            <div class="shot"><img src="assets/img/rotor.webp" width="1200" height="1600" alt="Hand holding the 3D-printed rotor with magnets around its inside edge" style="object-position:50% 46%"></div>
+            <p class="small">Electric machines, team, 2024</p>
+            <h3><a href="projects/bldc-motor.html">Radial-flux BLDC motor</a></h3>
+            <p>A three-phase, 9-slot/12-pole outrunner. I did the winding layout and material selection, wound and assembled the stator, and tracked down a continuity fault and a rotor-alignment problem. The prototype ran at high RPM during testing.</p>
+          </article>
+
+          <article class="card span5">
+            <div class="shot chart-shot"><b>Mid-line voltage sags as the generator pushes harder (bus 2, p.u.)</b><svg viewBox="0 0 470 272" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Line chart: bus 2 voltage falls from 1.026 per unit at 100 megawatts to 0.962 per unit at 700 megawatts, dropping faster above 400." fill="#fff" font-size="14"><line x1="46" x2="446" y1="45.0" y2="45.0" stroke="#fff" stroke-opacity="0.22"/><text x="38" y="50.0" text-anchor="end">1.02</text><line x1="46" x2="446" y1="95.0" y2="95.0" stroke="#fff" stroke-opacity="0.5"/><text x="38" y="100.0" text-anchor="end">1.00</text><line x1="46" x2="446" y1="145.0" y2="145.0" stroke="#fff" stroke-opacity="0.22"/><text x="38" y="150.0" text-anchor="end">0.98</text><line x1="46" x2="446" y1="195.0" y2="195.0" stroke="#fff" stroke-opacity="0.22"/><text x="38" y="200.0" text-anchor="end">0.96</text><text x="46.0" y="246" text-anchor="middle">100</text><text x="112.7" y="246" text-anchor="middle">200</text><text x="179.3" y="246" text-anchor="middle">300</text><text x="246.0" y="246" text-anchor="middle">400</text><text x="312.7" y="246" text-anchor="middle">500</text><text x="379.3" y="246" text-anchor="middle">600</text><text x="446.0" y="246" text-anchor="middle">700</text><text x="446" y="268" text-anchor="end">Generator output, MW</text><polyline points="46.0,30.0 112.7,32.5 179.3,45.0 246.0,65.0 312.7,92.5 379.3,135.0 446.0,190.0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="46.0" cy="30.0" r="4.500" stroke="#1a2bd2" stroke-width="2"/><circle cx="112.7" cy="32.5" r="4.500" stroke="#1a2bd2" stroke-width="2"/><circle cx="179.3" cy="45.0" r="4.500" stroke="#1a2bd2" stroke-width="2"/><circle cx="246.0" cy="65.0" r="4.500" stroke="#1a2bd2" stroke-width="2"/><circle cx="312.7" cy="92.5" r="4.500" stroke="#1a2bd2" stroke-width="2"/><circle cx="379.3" cy="135.0" r="4.500" stroke="#1a2bd2" stroke-width="2"/><circle cx="446.0" cy="190.0" r="4.500" stroke="#1a2bd2" stroke-width="2"/><text x="48.0" y="19.0" font-weight="600" text-anchor="start">1.026</text><text x="434.0" y="206.0" font-weight="600" text-anchor="end">0.962</text></svg></div>
+            <p class="small">Power systems lab, 2025</p>
+            <h3><a href="projects/power-flow.html">Power flow and voltage stability</a></h3>
+            <p>A PowerWorld model of a generator feeding an infinite bus over a 400&nbsp;kV line, stepped from 100 to 700&nbsp;MW. By the last step, losses were about 33&nbsp;MW and the generator had gone from absorbing 50&nbsp;Mvar to supplying 208&nbsp;Mvar.</p>
+          </article>
+
+          <article class="card span7">
+            <div class="shot"><img src="assets/img/tof.webp" width="1800" height="1350" alt="Controller board with a blue LCD showing setpoint, distance, and duty cycle" loading="lazy" style="object-position:50% 30%"></div>
+            <p class="small">Real-time embedded systems, 2026</p>
+            <h3><a href="projects/tof-tracking.html">Time-of-flight ball tracking</a></h3>
+            <p>Closed-loop height control for a ball in a tube, on an Arduino Due running uC/OS-II. A time-of-flight sensor measures the ball and a PID loop drives the fan with PWM. I raised the update rate from 5 to 20&nbsp;Hz and tuned the PID gains.</p>
+          </article>
+
+          <article class="card duo">
+            <div class="pics">
+              <div class="shot"><img src="assets/img/pcb-crop.webp" width="705" height="549" alt="Copper-coloured single-layer PCB with red and black jumper wires" loading="lazy"></div>
+              <div class="shot"><img src="assets/img/board-layout.webp" width="946" height="695" alt="The same board as an EAGLE layout, with blue traces and green pads" loading="lazy"></div>
+            </div>
+            <div>
+              <p class="small">Two course projects, 2024–2025</p>
+              <h3><a href="projects/multi-sensor-monitoring.html">Multi-sensor monitoring</a></h3>
+              <p>An Arduino home monitor and a Cyclone V SoC system. The home monitor runs on a single-layer PCB designed in EAGLE, with RFID, environmental and gas sensors, a servo, and voice playback. I fixed grounding and pin-mapping problems on the PCB.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-label="About me">
+      <div class="wrap">
+        <p class="about-lead">I’m Hari. Music is what got me into electrical engineering. I wanted to understand the math that describes sound, and that turned into a love of signal processing. That artistic side still shapes how I work, in audio and well beyond it.</p>
+        <div class="about-grid">
+          <figure><img src="assets/img/showcase.webp" width="2000" height="1308" alt="The two team members in suits beside the capstone demo: a desk with monitors, studio speakers, a VR headset, and a PC" loading="lazy"><figcaption>My capstone partner and me with the final demo at the capstone showcase, April 2026.</figcaption></figure>
+          <div>
+            <p>Coming at the math from that side has been behind my best work, in my own projects and in my capstone, a real-time spatial audio engine for VR. It has spread well past audio since: most of my other projects ended up on a lab bench, from a motor I wound to a high-current MOSFET supply and an RTOS control loop.</p>
+            <p>I’m looking for entry-level roles in power systems, embedded systems, IT, or software.</p>
+            <p>Alongside school, I’ve worked as a Student Border Services Officer with the Canada Border Services Agency since 2023, a job built on accuracy, judgement, and clear reporting to senior officers and partner agencies.</p>
+            <dl class="facts">
+              <div><dt>Degree</dt><dd>BESc Electrical Engineering, Western University, December 2026</dd></div>
+              <div><dt>Available</dt><dd>Now</dd></div>
+              <div><dt>Based in</dt><dd>London, Ontario</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <h2 class="h2" id="skills-title">Skills</h2>
+        <div class="skills">
+          <div><h3>Power electronics</h3><ul><li>MOSFET switching and gate drivers</li><li>Op-amp signal conditioning</li><li>Sensor circuits</li><li>Schematic and PCB layout</li><li>Electric machines</li><li>Power flow analysis</li></ul><p class="small">PowerWorld, PSCAD, Altium Designer, EAGLE, Micro-Cap</p></div>
+          <div><h3>Embedded systems</h3><ul><li>Arduino Due and Uno</li><li>Cyclone V SoC (ARM Cortex-A9)</li><li>GPIO, timers, interrupts</li><li>PWM, ADC, UART, SPI, I²C</li><li>State machines</li><li>uC/OS-II</li></ul><p class="small">Quartus</p></div>
+          <div><h3>Software</h3><ul><li>C and C++</li><li>Python</li><li>MATLAB</li><li>Java</li><li>Bash</li><li>Unreal Engine 5</li></ul><p class="small">Git, Visual Studio, Linux</p></div>
+          <div><h3>Bench work</h3><ul><li>Oscilloscopes</li><li>Multimeters</li><li>Function generators</li><li>Electronic loads</li><li>Soldering and wiring</li><li>PCB rework</li></ul></div>
+        </div>
+        <p class="small learning">Most recent coursework: Cadence tools and planar fabrication.</p>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <h2 class="h2" id="experience-title">Experience</h2>
+        <article class="job">
+          <p class="small">May 2023 – present</p>
+          <div><h3>Student Border Services Officer</h3><p class="small">Canada Border Services Agency, Mississauga</p></div>
+          <p>I conduct inspections, review travel and immigration documents, and use government systems to process travellers and flag cases that need further examination. The work depends on accurate records, careful handling of sensitive information, and clear reporting to senior officers and partner agencies.</p>
+        </article>
+        <article class="job">
+          <p class="small">Sept 2021 – Dec 2026</p>
+          <div><h3>BESc, Electrical Engineering</h3><p class="small">Western University, London, Ontario</p></div>
+          <p>Relevant courses: real-time embedded systems, microprocessors, power electronics, electric machines, control systems, communication electronics, signal processing, and VLSI.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title" data-wave data-gain="0.8">
+    <canvas aria-hidden="true"></canvas>
+    <i class="wall w1" data-wall></i><i class="wall w2" data-wall></i><i class="wall w3" data-wall></i>
+    <i data-source></i>
+    <div class="wrap">
+      <div data-copy>
+        <h2 id="contact-title">Get in touch</h2>
+        <p class="say">If you’re hiring for power systems, embedded, IT, or software roles, I’d like to hear from you. I can start right away.</p>
+        <div class="actions">
+          <a class="btn fill" href="mailto:harigovind_31@yahoo.com">harigovind_31@yahoo.com</a>
+          <a class="btn" href="https://www.linkedin.com/in/harigovind-kuruvelil-943b292b0">LinkedIn</a>
+        </div>
+      </div>
+      <footer class="foot"><span>© 2026 Harigovind Kuruvelil</span><a href="mailto:harigovind_31@yahoo.com">Email</a><a href="https://www.linkedin.com/in/harigovind-kuruvelil-943b292b0">LinkedIn</a><a href="https://github.com/harikuruvelil">GitHub</a><a href="files/Harigovind_Kuruvelil_CV.pdf">Résumé</a></footer>
+    </div>
+  </section>
+</body>
+</html>

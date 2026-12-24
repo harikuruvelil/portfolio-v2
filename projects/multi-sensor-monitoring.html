@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a2bd2">
+  <title>Multi-sensor monitoring | Harigovind Kuruvelil</title>
+  <meta name="description" content="Two separate builds: an Arduino home monitor on a custom PCB, and a monitoring system on a Cyclone V SoC.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Multi-sensor monitoring | Harigovind Kuruvelil">
+  <meta property="og:description" content="Two separate builds: an Arduino home monitor on a custom PCB, and a monitoring system on a Cyclone V SoC.">
+  <meta property="og:url" content="https://harikuruvelil.github.io/portfolio-v2/projects/multi-sensor-monitoring.html">
+  <meta property="og:image" content="https://harikuruvelil.github.io/portfolio-v2/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..700&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="../index.html">Hari Kuruvelil</a>
+      <a href="../index.html#work">Work</a>
+      <a class="opt" href="../index.html#about">About</a>
+      <a class="opt" href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+      <a href="../files/Harigovind_Kuruvelil_CV.pdf">Résumé</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <header class="p-head">
+      <div class="wrap">
+        <a class="back" href="../index.html#work">All work</a>
+        <h1>Multi-sensor monitoring</h1>
+        <div class="p-top">
+          <p class="p-lead">Two separate builds: an Arduino home monitor on a custom PCB, and a monitoring system on a Cyclone V SoC.</p>
+          <dl class="facts">
+            <div><dt>When</dt><dd>2024–2025</dd></div>
+            <div><dt>Courses</dt><dd>ECE 2242 and ECE 3375</dd></div>
+            <div><dt>My part</dt><dd>PCB debugging: ground and pin-mapping repairs</dd></div>
+            <div><dt>Tools</dt><dd>Arduino Uno, EAGLE, Cyclone V SoC (ARM Cortex-A9)</dd></div>
+          </dl>
+        </div>
+      </div>
+    </header>
+    <div class="wrap">
+      <figure class="p-hero crop"><img src="../assets/img/pcb.webp" width="1260" height="945" alt="Single-layer PCB after soldering, with red and black jumper wires across the board"><figcaption>The home monitor PCB after soldering. The red and black jumper wires restore ground connections that were broken on the fabricated board.</figcaption></figure>
+      <div class="p-body">
+        <nav class="toc" aria-label="On this page"><a href="#arduino-home-monitor">Arduino home monitor</a><a href="#cyclone-v-monitor">Cyclone V monitor</a></nav>
+        <article class="prose">
+          <h2 id="arduino-home-monitor">Arduino home monitor</h2>
+          <p>An Arduino Uno shield on a single-layer PCB designed in EAGLE. It connected RFID access, temperature, humidity and gas sensors, a servo, a buzzer, and voice playback.</p>
+          <p>Two problems showed up once the board was fabricated. Parts of the ground plane were broken, so I bridged them with jumper wires. Some connectors were also routed to the wrong pins: the LCD was wired to A3 and A4, but the Uno’s I²C lines are A4 and A5. I rewired those connections by hand.</p>
+          <figure class="diagram"><img src="../assets/img/board-layout.webp" width="946" height="695" alt="EAGLE board layout with labelled connectors for the buzzer, RFID, PIR, servo, and SD card" loading="lazy"><figcaption>The board layout in EAGLE.</figcaption></figure>
+          <h2 id="cyclone-v-monitor">Cyclone V monitor</h2>
+          <p>A monitoring system on the Cyclone V SoC’s ARM Cortex-A9, using GPIO, timers, and interrupts, with a finite-state machine handling sensor events. The design called for a PIR sensor, an LCD, and a speaker. In the prototype we demonstrated, the board’s switches, buttons, LEDs, and seven-segment displays stood in for them.</p>
+          <p>Across the two builds I worked with SPI and I²C peripherals and with both interrupt-driven and polled I/O.</p>
+        </article>
+      </div>
+    </div>
+    <nav class="next" aria-label="Next project">
+      <a class="wrap" href="hybrid-vr-audio.html"><span><span class="small">Next project</span><strong>Hybrid VR spatial audio engine</strong></span><div class="shot"><img src="../assets/img/showcase.webp" width="1200" height="900" alt="" loading="lazy"></div></a>
+    </nav>
+  </main>
+  <div class="p-foot"><div class="wrap"><footer class="foot"><span>© 2026 Harigovind Kuruvelil</span><a href="mailto:harigovind_31@yahoo.com">Email</a><a href="https://www.linkedin.com/in/harigovind-kuruvelil-943b292b0">LinkedIn</a><a href="https://github.com/harikuruvelil">GitHub</a><a href="../files/Harigovind_Kuruvelil_CV.pdf">Résumé</a></footer></div></div>
+</body>
+</html>

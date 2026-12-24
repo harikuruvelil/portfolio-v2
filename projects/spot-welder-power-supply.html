@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a2bd2">
+  <title>Spot welder power supply | Harigovind Kuruvelil</title>
+  <meta name="description" content="A PWM-controlled, high-current supply for a spot welder, built around an Arduino, an IR2011 gate driver, and a high-side/low-side MOSFET pair.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Spot welder power supply | Harigovind Kuruvelil">
+  <meta property="og:description" content="A PWM-controlled, high-current supply for a spot welder, built around an Arduino, an IR2011 gate driver, and a high-side/low-side MOSFET pair.">
+  <meta property="og:url" content="https://harikuruvelil.github.io/portfolio-v2/projects/spot-welder-power-supply.html">
+  <meta property="og:image" content="https://harikuruvelil.github.io/portfolio-v2/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..700&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="../index.html">Hari Kuruvelil</a>
+      <a href="../index.html#work">Work</a>
+      <a class="opt" href="../index.html#about">About</a>
+      <a class="opt" href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+      <a href="../files/Harigovind_Kuruvelil_CV.pdf">Résumé</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <header class="p-head">
+      <div class="wrap">
+        <a class="back" href="../index.html#work">All work</a>
+        <h1>Spot welder power supply</h1>
+        <div class="p-top">
+          <p class="p-lead">A PWM-controlled, high-current supply for a spot welder, built around an Arduino, an IR2011 gate driver, and a high-side/low-side MOSFET pair.</p>
+          <dl class="facts">
+            <div><dt>When</dt><dd>Jan – May 2025</dd></div>
+            <div><dt>Team</dt><dd>Course team project</dd></div>
+            <div><dt>My part</dt><dd>Bench debugging of the gate driver, bootstrap supply, and switching</dd></div>
+            <div><dt>Tools</dt><dd>Arduino, IR2011 gate driver, MOSFETs, op-amps, oscilloscope</dd></div>
+          </dl>
+        </div>
+      </div>
+    </header>
+    <div class="wrap">
+      <figure class="p-hero sheet"><a class="full" href="../assets/spot-welder-schematic.png" title="Open full size"><img src="../assets/img/schematic.webp" width="1800" height="1142" alt="Circuit diagram with the Arduino, IR2011 gate driver, high-side and low-side MOSFETs, and op-amp sensing stages"></a><figcaption>The circuit: Arduino control, gate driver, MOSFETs, and sensing. Click to open full size.</figcaption></figure>
+      <div class="p-body">
+        <nav class="toc" aria-label="On this page"><a href="#design">Design</a><a href="#debugging">Debugging</a><a href="#result">Result</a></nav>
+        <article class="prose">
+          <h2 id="design">Design</h2>
+          <p>The Arduino generates phase-correct PWM for the gate driver, which switches the high- and low-side MOSFETs. Potentiometers set the weld duration and current level. Op-amp stages condition the current and tip-voltage signals for the Arduino’s ADC, and the software shows readings on an LCD and logs them to an SD card.</p>
+          <p>The 100&nbsp;A figure was the design target. We did not measure it on the finished prototype.</p>
+          <h2 id="debugging">Debugging</h2>
+          <p>Most of my time on this project went into bench debugging with the oscilloscope and multimeter. The main problems we found and fixed:</p>
+          <ul><li>The high-side MOSFET wouldn’t turn on. Its supply wasn’t connected and a capacitor was missing its ground, so the bootstrap capacitor never charged. Rewiring the supply and grounding the capacitor fixed it.</li><li>The two MOSFETs were sometimes on at the same time. We added dead time in the PWM code, shortened the high-current paths, and cleaned up the soldering and wire lengths.</li><li>The low-side MOSFET was slow to turn off. Shorter leads and 1&nbsp;Ω gate resistors in place of the original 10&nbsp;Ω sped it up.</li><li>The PWM timing was wrong. We corrected it in the code and checked it again on the scope.</li></ul>
+          <figure class="wide"><img src="../assets/img/scope.webp" width="1800" height="1350" alt="Oscilloscope screen showing two pulse trains, channel 1 in yellow and channel 2 in blue, at 20 microseconds per division" loading="lazy"><figcaption>An early capture of the two gate-driver outputs at 20&nbsp;µs per division. The pulses are about 100&nbsp;µs apart, half the intended PWM rate. This is the capture that showed us the timing was off.</figcaption></figure>
+          <h2 id="result">Result</h2>
+          <p>Bench tests confirmed that the control circuit drove the MOSFET switching stages as designed.</p>
+          <figure class="small-fig"><img src="../assets/img/welder-bench.webp" width="429" height="437" alt="Laptop and oscilloscope on a lab bench during testing" loading="lazy"><figcaption>Bench testing.</figcaption></figure>
+        </article>
+      </div>
+    </div>
+    <nav class="next" aria-label="Next project">
+      <a class="wrap" href="bldc-motor.html"><span><span class="small">Next project</span><strong>Radial-flux BLDC motor</strong></span><div class="shot"><img src="../assets/img/rotor.webp" width="1200" height="900" alt="" loading="lazy"></div></a>
+    </nav>
+  </main>
+  <div class="p-foot"><div class="wrap"><footer class="foot"><span>© 2026 Harigovind Kuruvelil</span><a href="mailto:harigovind_31@yahoo.com">Email</a><a href="https://www.linkedin.com/in/harigovind-kuruvelil-943b292b0">LinkedIn</a><a href="https://github.com/harikuruvelil">GitHub</a><a href="../files/Harigovind_Kuruvelil_CV.pdf">Résumé</a></footer></div></div>
+</body>
+</html>
