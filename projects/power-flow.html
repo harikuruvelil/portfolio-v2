@@ -3,56 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1a2bd2">
+  <meta name="theme-color" content="#deb27a">
   <title>Power flow and voltage stability | Harigovind Kuruvelil</title>
   <meta name="description" content="A PowerWorld study of how a simple transmission system responds as one generator pushes more and more power into it.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Power flow and voltage stability | Harigovind Kuruvelil">
   <meta property="og:description" content="A PowerWorld study of how a simple transmission system responds as one generator pushes more and more power into it.">
   <meta property="og:url" content="https://harikuruvelil.github.io/portfolio-v2/projects/power-flow.html">
-  <meta property="og:image" content="https://harikuruvelil.github.io/portfolio-v2/assets/share.jpg">
+  <meta property="og:image" content="https://harikuruvelil.github.io/portfolio-v2/assets/share-resistor.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="icon" type="image/svg+xml" href="../assets/resistor.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic:wght@400..700&family=Special+Gothic+Condensed+One&display=swap">
   <link rel="stylesheet" href="../styles.css">
   <script src="../main.js" defer></script>
   <script src="../flow.js" defer></script>
 </head>
-<body>
+<body class="page b4">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="nav">
-    <nav class="wrap" aria-label="Main">
-      <a class="brand" href="../index.html">Hari Kuruvelil</a>
-      <a href="../index.html#work">Work</a>
-      <a class="opt" href="../index.html#about">About</a>
-      <a class="opt" href="../index.html#experience">Experience</a>
-      <a href="../index.html#contact">Contact</a>
-      <a href="../files/Harigovind_Kuruvelil_CV.pdf">Résumé</a>
-    </nav>
-  </header>
+  <header class="nav"><nav aria-label="Main">
+    <a class="me" href="../index.html#top">Hari Kuruvelil</a>
+    <a class="mini" href="../index.html#work" aria-label="All six projects"><span><i style="--c:var(--b1)"></i><i style="--c:var(--b2)"></i><i style="--c:var(--b3)"></i><i style="--c:var(--b4)" class=on></i><i style="--c:var(--b5)"></i><i style="--c:var(--b6)"></i></span></a>
+    <span class="links"><a class="opt" href="../index.html#about">About</a><a class="opt" href="../index.html#contact">Contact</a><a href="../files/Harigovind_Kuruvelil_CV.pdf">Résumé</a></span>
+  </nav></header>
 
   <main id="main">
-    <header class="p-head flat">
-      <div class="wrap">
-        <a class="back" href="../index.html#work">All work</a>
-        <h1>Power flow and voltage stability</h1>
-        <div class="p-top">
-          <p class="p-lead">A PowerWorld study of how a simple transmission system responds as one generator pushes more and more power into it.</p>
-          <dl class="facts">
+    <header class="p-head"><h1>Power flow and voltage stability</h1><p class="p-lead">A PowerWorld study of how a simple transmission system responds as one generator pushes more and more power into it.</p><dl class="facts">
             <div><dt>When</dt><dd>2025</dd></div>
             <div><dt>Team</dt><dd>With a lab partner</dd></div>
             <div><dt>Course</dt><dd>ECE 4464, power systems</dd></div>
             <div><dt>Tools</dt><dd>PowerWorld</dd></div>
-          </dl>
-        </div>
-      </div>
-    </header>
-    <div class="wrap">
+          </dl></header>
+    <div class="paper"><div class="wrap">
       
       <div class="p-body">
-        <nav class="toc" aria-label="On this page"><a href="#setup">Setup</a><a href="#results">Results</a><a href="#reducing-losses-and-supporting-voltage">Reducing losses and supporting voltage</a></nav>
         <article class="prose">
           <h2 id="setup">Setup</h2>
           <p>The model has three buses: the generator on a 22&nbsp;kV bus (Bus 1), a 400&nbsp;kV mid-line bus (Bus 2), and a 400&nbsp;kV infinite bus (Bus 3) that holds 1.0&nbsp;p.u. at 0°. We raised the generator’s output from 100 to 700&nbsp;MW in 100&nbsp;MW steps, with its terminal voltage held at 1.0&nbsp;p.u., and recorded voltages, angles, reactive power, and losses at each step.</p>
@@ -77,10 +62,9 @@
         </article>
       </div>
     </div>
-    <nav class="next" aria-label="Next project">
-      <a class="wrap" href="tof-tracking.html"><span><span class="small">Next project</span><strong>Time-of-flight ball tracking</strong></span><div class="shot"><img src="../assets/img/tof.webp" width="1200" height="900" alt="" loading="lazy"></div></a>
-    </nav>
+    </div>
+    <a class="next b5" href="tof-tracking.html"><span>Next project</span><strong>Time-of-flight ball tracking</strong></a>
   </main>
-  <div class="p-foot"><div class="wrap"><footer class="foot"><span>© 2026 Harigovind Kuruvelil</span><a href="mailto:harigovind_31@yahoo.com">Email</a><a href="https://www.linkedin.com/in/harigovind-kuruvelil-943b292b0">LinkedIn</a><a href="https://github.com/harikuruvelil">GitHub</a><a href="../files/Harigovind_Kuruvelil_CV.pdf">Résumé</a></footer></div></div>
+  <footer class="foot"><a href="../index.html#work">All six projects</a><a href="mailto:harigovind_31@yahoo.com">Email me</a><a href="https://www.linkedin.com/in/harigovind-kuruvelil-943b292b0">LinkedIn</a></footer>
 </body>
 </html>

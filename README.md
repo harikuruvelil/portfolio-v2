@@ -1,12 +1,13 @@
 # Portfolio, version 2
 
-Harigovind Kuruvelil's portfolio site: https://harikuruvelil.github.io/portfolio-v2/
+https://harikuruvelil.github.io/portfolio-v2/
 
-Plain HTML, CSS and JavaScript with no build step. Edit a file, commit, and GitHub Pages updates.
+The home page is a six-band resistor, and each band is one project. Brown, red, orange, yellow, green, blue reads as 1.23 MΩ, ±0.5%, 10 ppm/K.
 
-- `index.html`: home page
-- `projects/`: one page per project
-- `styles.css`: all styling; the colours are at the top
-- `wave.js`: the live wave simulation in the hero and contact sections (2D wave equation, finite differences)
-- `flow.js`: the interactive power-flow figure; its data is at the top
-- `files/`: résumé PDF
+Plain HTML, CSS and JavaScript with no build step.
+
+- `index.html` and `projects/`: the pages
+- `styles.css`: all styling; the band colours are at the top
+- `toys.js`: the six interactive figures on the home page
+- `flow.js`: the power-flow figure on its project page; its data is at the top
+- `assets/resistor-v.webp` and `resistor-h.webp`: the resistor, rendered in Blender for phones and desktops

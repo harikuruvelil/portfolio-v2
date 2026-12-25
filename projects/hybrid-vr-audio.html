@@ -3,55 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1a2bd2">
+  <meta name="theme-color" content="#deb27a">
   <title>Hybrid VR spatial audio engine | Harigovind Kuruvelil</title>
   <meta name="description" content="Sonoloom is the spatial audio system my capstone partner and I built for VR in Unreal Engine 5. It goes after two things that VR audio usually gets wrong: bass that drops out when a sound source goes behind a wall, and early reflections that sound unstable when the engine can only afford a few rays.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Hybrid VR spatial audio engine | Harigovind Kuruvelil">
   <meta property="og:description" content="Sonoloom is the spatial audio system my capstone partner and I built for VR in Unreal Engine 5. It goes after two things that VR audio usually gets wrong: bass that drops out when a sound source goes behind a wall, and early reflections that sound unstable when the engine can only afford a few rays.">
   <meta property="og:url" content="https://harikuruvelil.github.io/portfolio-v2/projects/hybrid-vr-audio.html">
-  <meta property="og:image" content="https://harikuruvelil.github.io/portfolio-v2/assets/share.jpg">
+  <meta property="og:image" content="https://harikuruvelil.github.io/portfolio-v2/assets/share-resistor.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="icon" type="image/svg+xml" href="../assets/resistor.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..700&family=STIX+Two+Text:ital@0;1&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic:wght@400..700&family=Special+Gothic+Condensed+One&display=swap">
   <link rel="stylesheet" href="../styles.css">
   <script src="../main.js" defer></script>
 </head>
-<body>
+<body class="page b1">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="nav">
-    <nav class="wrap" aria-label="Main">
-      <a class="brand" href="../index.html">Hari Kuruvelil</a>
-      <a href="../index.html#work">Work</a>
-      <a class="opt" href="../index.html#about">About</a>
-      <a class="opt" href="../index.html#experience">Experience</a>
-      <a href="../index.html#contact">Contact</a>
-      <a href="../files/Harigovind_Kuruvelil_CV.pdf">Résumé</a>
-    </nav>
-  </header>
+  <header class="nav"><nav aria-label="Main">
+    <a class="me" href="../index.html#top">Hari Kuruvelil</a>
+    <a class="mini" href="../index.html#work" aria-label="All six projects"><span><i style="--c:var(--b1)" class=on></i><i style="--c:var(--b2)"></i><i style="--c:var(--b3)"></i><i style="--c:var(--b4)"></i><i style="--c:var(--b5)"></i><i style="--c:var(--b6)"></i></span></a>
+    <span class="links"><a class="opt" href="../index.html#about">About</a><a class="opt" href="../index.html#contact">Contact</a><a href="../files/Harigovind_Kuruvelil_CV.pdf">Résumé</a></span>
+  </nav></header>
 
   <main id="main">
-    <header class="p-head">
-      <div class="wrap">
-        <a class="back" href="../index.html#work">All work</a>
-        <h1>Hybrid VR spatial audio engine</h1>
-        <div class="p-top">
-          <p class="p-lead">Sonoloom is the spatial audio system my capstone partner and I built for VR in Unreal Engine 5. It goes after two things that VR audio usually gets wrong: bass that drops out when a sound source goes behind a wall, and early reflections that sound unstable when the engine can only afford a few rays.</p>
-          <dl class="facts">
+    <header class="p-head"><h1>Hybrid VR spatial audio engine</h1><p class="p-lead">Sonoloom is the spatial audio system my capstone partner and I built for VR in Unreal Engine 5. It goes after two things that VR audio usually gets wrong: bass that drops out when a sound source goes behind a wall, and early reflections that sound unstable when the engine can only afford a few rays.</p><dl class="facts">
             <div><dt>When</dt><dd>Sept 2025 – Apr 2026</dd></div>
             <div><dt>Team</dt><dd>Two-person capstone</dd></div>
             <div><dt>My part</dt><dd>Model training and evaluation, C++ runtime code, worker-thread inference, headset testing</dd></div>
             <div><dt>Tools</dt><dd>C++, Unreal Engine 5.6, PyTorch, TensorRT, Meta Quest 3S</dd></div>
-          </dl>
-        </div>
-      </div>
-    </header>
-    <div class="wrap">
+          </dl></header>
+    <div class="paper"><div class="wrap">
       <figure class="p-hero"><img src="../assets/img/showcase.webp" width="2000" height="1308" alt="The two team members standing beside the demo setup: a desk with monitors, studio speakers, a VR headset, and a PC"><figcaption>The final demo setup at the capstone showcase, April 2026.</figcaption></figure>
       <div class="p-body">
-        <nav class="toc" aria-label="On this page"><a href="#how-it-works">How it works</a><a href="#what-i-worked-on">What I worked on</a><a href="#sound-around-an-edge">Sound around an edge</a><a href="#swapping-responses-without-clicks">Swapping responses without clicks</a><a href="#picking-the-inference-backend">Picking the inference backend</a><a href="#results">Results</a></nav>
         <article class="prose">
           <h2 id="how-it-works">How it works</h2>
           <p>The system has three layers. Meta XR Audio handles head-tracked binaural playback and late reverb. On top of that, an edge-diffraction layer keeps low frequencies audible around obstacles, and a neural model takes a cheap low-ray room impulse response and refines it toward what a high-ray simulation would give. The refined response goes into a two-lane convolution stage that crossfades between responses so updates don’t click.</p>
@@ -62,14 +47,14 @@
           <p>In the engine, I built and debugged the C++ components that react to changing scene geometry and listener position. I moved model inference and the other heavy processing onto a worker thread so the real-time audio callback never waits on it. I also tested and debugged the system on the headset.</p>
           <h2 id="sound-around-an-edge">Sound around an edge</h2>
           <p>When a source is blocked, the diffraction layer traces toward it and measures how far the traced point lands from a designated edge (<i>d</i>), compared with a chosen falloff distance (<i>F</i>):</p>
-          <div class="math"><div><span class="eq">φ<sub>raw</sub> = clamp(1 − <i>d</i> / <i>F</i>, 0, 1)</span></div><svg viewBox="0 0 260 150" role="img" aria-label="Plot of phi against d over F: a straight line from 1 at the edge down to 0 at the falloff distance, then flat at 0." font-size="13" fill="#474c5e" font-family="inherit"><path d="M24 12V122H252" fill="none" stroke="#d9dce6" stroke-width="1.5"/><path d="M24 22L164 122H248" fill="none" stroke="#1a2bd2" stroke-width="2.5" stroke-linejoin="round"/><text x="16" y="27" text-anchor="end">1</text><text x="16" y="126" text-anchor="end">0</text><text x="24" y="142" text-anchor="middle">edge</text><text x="164" y="142" text-anchor="middle">d = F</text></svg></div>
+          <div class="math"><div><span class="eq">φ<sub>raw</sub> = clamp(1 − <i>d</i> / <i>F</i>, 0, 1)</span></div><svg viewBox="0 0 260 150" role="img" aria-label="Plot of phi against d over F: a straight line from 1 at the edge down to 0 at the falloff distance, then flat at 0." font-size="13" fill="#4c4239" font-family="inherit"><path d="M24 12V122H252" fill="none" stroke="#d8cfc4" stroke-width="1.5"/><path d="M24 22L164 122H248" fill="none" stroke="#8a4420" stroke-width="2.5" stroke-linejoin="round"/><text x="16" y="27" text-anchor="end">1</text><text x="16" y="126" text-anchor="end">0</text><text x="24" y="142" text-anchor="middle">edge</text><text x="164" y="142" text-anchor="middle">d = F</text></svg></div>
           <p>φ is 1 right at the edge and 0 once the point is past the falloff distance. It drives a low-shelf filter, so the bass fades gradually as a source moves behind an obstacle instead of cutting out. The check runs 20 times a second. It is a geometric approximation rather than a wave simulation, but it is cheap and stable enough for real time.</p>
-          <figure class="wide diagram"><a class="full" href="../assets/capstone-edge-geometry.png" title="Open full size"><img src="../assets/img/edge-geometry.webp" width="1800" height="1188" alt="Annotated diagram of the trace rays, designated edge, and shadow-factor equation" loading="lazy"></a><figcaption>Trace geometry for the diffraction layer, with the falloff equation. Click to open full size.</figcaption></figure>
+          <figure class="wide diagram"><a class="full" href="../assets/capstone-edge-geometry.png" title="Open full size"><img src="../assets/img/edge-geometry.webp" width="1800" height="1188" alt="Annotated diagram of the trace rays, designated edge, and shadow-factor equation" loading="lazy"></a><figcaption>Trace geometry for the diffraction layer, with the falloff equation. Tap or click to open full size.</figcaption></figure>
           <figure class="wide diagram"><a class="full" href="../assets/capstone-los-debug.jpg" title="Open full size"><img src="../assets/img/los-debug.webp" width="1800" height="830" alt="Side-by-side line-of-sight debug capture with red and green markers" loading="lazy"></a><figcaption>An early debug capture. Comparing the two sides showed the falloff was being applied in the wrong direction.</figcaption></figure>
           <figure class="wide"><video controls playsinline preload="none" width="960" height="540" poster="../assets/edge-diffraction-validation-poster.jpg" aria-label="Headset view of a hand moving around the edge of a wall in a blank test level"><source src="../assets/edge-diffraction-validation.mp4" type="video/mp4"></video><figcaption>Testing the diffraction layer in a blank level, seen from the headset. The cyan line is a debug marker on the wall edge. Development build.</figcaption></figure>
           <h2 id="swapping-responses-without-clicks">Swapping responses without clicks</h2>
           <p>Each new impulse response loads into whichever of the two convolution lanes is idle. The lanes then crossfade over 30–60&nbsp;ms using a half-cosine curve:</p>
-          <div class="math"><div><span class="eq">α(<i>x</i>) = (1 − cos π<i>x</i>) / 2</span><small><i>x</i> goes from 0 to 1 over the fade. The old lane’s gain is 1 − α and the new lane’s gain is α.</small></div><svg viewBox="0 0 260 150" role="img" aria-label="Plot of the two lane gains over the fade: the old lane falls from 1 to 0 on a half-cosine while the new lane rises from 0 to 1." font-size="13" fill="#474c5e" font-family="inherit"><path d="M24 12V122H252" fill="none" stroke="#d9dce6" stroke-width="1.5"/><polyline points="24.0,22.0 29.3,22.2 34.6,22.6 39.9,23.4 45.2,24.4 50.5,25.8 55.8,27.4 61.1,29.4 66.4,31.5 71.7,34.0 77.0,36.6 82.3,39.5 87.6,42.6 92.9,45.9 98.2,49.3 103.5,52.9 108.8,56.5 114.1,60.3 119.4,64.2 124.7,68.1 130.0,72.0 135.3,75.9 140.6,79.8 145.9,83.7 151.2,87.5 156.5,91.1 161.8,94.7 167.1,98.1 172.4,101.4 177.7,104.5 183.0,107.4 188.3,110.0 193.6,112.5 198.9,114.6 204.2,116.6 209.5,118.2 214.8,119.6 220.1,120.6 225.4,121.4 230.7,121.8 236.0,122.0" fill="none" stroke="#0f1220" stroke-width="2.5" stroke-dasharray="6 5"/><polyline points="24.0,122.0 29.3,121.8 34.6,121.4 39.9,120.6 45.2,119.6 50.5,118.2 55.8,116.6 61.1,114.6 66.4,112.5 71.7,110.0 77.0,107.4 82.3,104.5 87.6,101.4 92.9,98.1 98.2,94.7 103.5,91.1 108.8,87.5 114.1,83.7 119.4,79.8 124.7,75.9 130.0,72.0 135.3,68.1 140.6,64.2 145.9,60.3 151.2,56.5 156.5,52.9 161.8,49.3 167.1,45.9 172.4,42.6 177.7,39.5 183.0,36.6 188.3,34.0 193.6,31.5 198.9,29.4 204.2,27.4 209.5,25.8 214.8,24.4 220.1,23.4 225.4,22.6 230.7,22.2 236.0,22.0" fill="none" stroke="#1a2bd2" stroke-width="2.5"/><text x="16" y="27" text-anchor="end">1</text><text x="16" y="126" text-anchor="end">0</text><text x="64" y="20">old lane</text><text x="232" y="14" text-anchor="end">new lane</text><text x="24" y="142">start</text><text x="236" y="142" text-anchor="end">30–60 ms</text></svg></div>
+          <div class="math"><div><span class="eq">α(<i>x</i>) = (1 − cos π<i>x</i>) / 2</span><small><i>x</i> goes from 0 to 1 over the fade. The old lane’s gain is 1 − α and the new lane’s gain is α.</small></div><svg viewBox="0 0 260 150" role="img" aria-label="Plot of the two lane gains over the fade: the old lane falls from 1 to 0 on a half-cosine while the new lane rises from 0 to 1." font-size="13" fill="#4c4239" font-family="inherit"><path d="M24 12V122H252" fill="none" stroke="#d8cfc4" stroke-width="1.5"/><polyline points="24.0,22.0 29.3,22.2 34.6,22.6 39.9,23.4 45.2,24.4 50.5,25.8 55.8,27.4 61.1,29.4 66.4,31.5 71.7,34.0 77.0,36.6 82.3,39.5 87.6,42.6 92.9,45.9 98.2,49.3 103.5,52.9 108.8,56.5 114.1,60.3 119.4,64.2 124.7,68.1 130.0,72.0 135.3,75.9 140.6,79.8 145.9,83.7 151.2,87.5 156.5,91.1 161.8,94.7 167.1,98.1 172.4,101.4 177.7,104.5 183.0,107.4 188.3,110.0 193.6,112.5 198.9,114.6 204.2,116.6 209.5,118.2 214.8,119.6 220.1,120.6 225.4,121.4 230.7,121.8 236.0,122.0" fill="none" stroke="#17110c" stroke-width="2.5" stroke-dasharray="6 5"/><polyline points="24.0,122.0 29.3,121.8 34.6,121.4 39.9,120.6 45.2,119.6 50.5,118.2 55.8,116.6 61.1,114.6 66.4,112.5 71.7,110.0 77.0,107.4 82.3,104.5 87.6,101.4 92.9,98.1 98.2,94.7 103.5,91.1 108.8,87.5 114.1,83.7 119.4,79.8 124.7,75.9 130.0,72.0 135.3,68.1 140.6,64.2 145.9,60.3 151.2,56.5 156.5,52.9 161.8,49.3 167.1,45.9 172.4,42.6 177.7,39.5 183.0,36.6 188.3,34.0 193.6,31.5 198.9,29.4 204.2,27.4 209.5,25.8 214.8,24.4 220.1,23.4 225.4,22.6 230.7,22.2 236.0,22.0" fill="none" stroke="#8a4420" stroke-width="2.5"/><text x="16" y="27" text-anchor="end">1</text><text x="16" y="126" text-anchor="end">0</text><text x="64" y="20">old lane</text><text x="232" y="14" text-anchor="end">new lane</text><text x="24" y="142">start</text><text x="236" y="142" text-anchor="end">30–60 ms</text></svg></div>
           <figure class="wide diagram"><a class="full" href="../assets/img/submix.webp" title="Open full size"><img src="../assets/img/submix.webp" width="1011" height="490" alt="Unreal Engine submix graph routing main sound effects, late reverb, and early-field lanes to the master submix" loading="lazy"></a><figcaption>Submix routing in Unreal: main sound effects, late reverb, and the custom early-field lanes.</figcaption></figure>
           <figure class="wide"><video controls playsinline preload="none" width="960" height="540" poster="../assets/door-crossfade-demo-poster.jpg" aria-label="Door test level in the Unreal editor, with the door opening and closing"><source src="../assets/door-crossfade-demo.mp4" type="video/mp4"></video><figcaption>Door test level in the editor. The audio crossfades as the door changes state. Development build.</figcaption></figure>
           <h2 id="picking-the-inference-backend">Picking the inference backend</h2>
@@ -89,10 +74,9 @@
         </article>
       </div>
     </div>
-    <nav class="next" aria-label="Next project">
-      <a class="wrap" href="spot-welder-power-supply.html"><span><span class="small">Next project</span><strong>Spot welder power supply</strong></span><div class="shot"><img src="../assets/img/scope.webp" width="1200" height="900" alt="" loading="lazy"></div></a>
-    </nav>
+    </div>
+    <a class="next b2" href="spot-welder-power-supply.html"><span>Next project</span><strong>Spot welder power supply</strong></a>
   </main>
-  <div class="p-foot"><div class="wrap"><footer class="foot"><span>© 2026 Harigovind Kuruvelil</span><a href="mailto:harigovind_31@yahoo.com">Email</a><a href="https://www.linkedin.com/in/harigovind-kuruvelil-943b292b0">LinkedIn</a><a href="https://github.com/harikuruvelil">GitHub</a><a href="../files/Harigovind_Kuruvelil_CV.pdf">Résumé</a></footer></div></div>
+  <footer class="foot"><a href="../index.html#work">All six projects</a><a href="mailto:harigovind_31@yahoo.com">Email me</a><a href="https://www.linkedin.com/in/harigovind-kuruvelil-943b292b0">LinkedIn</a></footer>
 </body>
 </html>
